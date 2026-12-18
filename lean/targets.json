@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-011402-339C-PositiveSpearmanCorrelationInTreesAndUnicyclicGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8cdea1fe69565ad84369884345dd8c804723c9829b3fab2c0bff2b31eb3fec8f",
+      "source": {
+        "revision": "681169ad85d693e9613871e37f32e87562008643",
+        "path": "README.md",
+        "sha256": "528f456f547958970a06ff6bd23f28a774d9b33f269285f71e4d8a5e1dc83dad",
+        "authors": [
+          "Mostafa Mohamed Samy Mostafa"
+        ],
+        "locator": "arXiv:2612.25511v1, Section 6, Open Problem 1, page 12",
+        "prior_credit": "The Trureturing formalization resolves the question affirmatively in MostafaSpearman.spearman_pos at commit 060fac089551160835dd585d40de3b7a4de1c0c2. It proves positivity of both centered midrank sums of squares and of Spearman's rho on the full source domain. The two positive sums give the positive denominator explicitly stated in this target."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite, simple, connected, unweighted graph with $n=|V|$. Assume that $G$ is a tree with $n\\ge 3$, or that $n\\ge 4$, $|E|=n$, and two vertices have different degrees. The latter conditions describe the nonregular unicyclic graphs in the question.\n\nWrite $d(v)$ for vertex degree, $\\sigma_{st}$ for the number of shortest $s$–$t$ paths, and $\\sigma_{st}(v)$ for the number of those paths passing through $v$. Define the unnormalized geodesic betweenness by\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}} .\n$$\nEach unordered endpoint pair occurs once, and connectedness gives $\\sigma_{st}>0$.\n\nFor either score $f=d$ or $f=b$, let\n$$\nR_f(v)=|\\{w\\in V:f(w)<f(v)\\}|+\\frac{|\\{w\\in V:f(w)=f(v)\\}|+1}{2}.\n$$\nThus each tied block receives the average of its one-based ascending ranks. The two midrank vectors have mean $\\mu=(n+1)/2$. Set $S_{fg}=\\sum_{v\\in V}(R_f(v)-\\mu)(R_g(v)-\\mu)$ for $f,g\\in\\{d,b\\}$. Show that $S_{dd}>0$ and $S_{bb}>0$, so the Pearson denominator $\\sqrt{S_{dd}S_{bb}}$ is positive, and that\n$$\n\\rho(G)=\\frac{S_{db}}{\\sqrt{S_{dd}S_{bb}}}>0.\n$$\nTogether with Theorem 1.1 of the source, which gives $\\tau_b(G)>0$ on these same graphs, this rules out a sign split at every eligible order.",
+          "title": "Positive Spearman degree–betweenness correlation in trees and nonregular unicyclic graphs",
+          "value": "Formalizes the affirmative answer at every eligible order with the original shortest-path score, averaged ties, and a positive Pearson denominator. The source's Kendall theorem then gives agreement in sign."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限、简单、连通的无权图，$n=|V|$。假设 $G$ 是一棵满足 $n\\ge 3$ 的树，或者满足 $n\\ge 4$、$|E|=n$ 且存在两个度数不同的顶点。后一组条件描述了题目中的非正则单圈图。\n\n记 $d(v)$ 为顶点的度，$\\sigma_{st}$ 为 $s$ 到 $t$ 的最短路径数，$\\sigma_{st}(v)$ 为其中经过 $v$ 的路径数。定义未归一化的最短路径中介中心性\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}} .\n$$\n每个无序端点对只计一次。图的连通性保证 $\\sigma_{st}>0$。\n\n对 $f=d$ 或 $f=b$，令\n$$\nR_f(v)=|\\{w\\in V:f(w)<f(v)\\}|+\\frac{|\\{w\\in V:f(w)=f(v)\\}|+1}{2}.\n$$\n排名从一开始按升序排列，同分顶点取其整个并列组所占名次的平均值。两个秩向量的均值均为 $\\mu=(n+1)/2$。对 $f,g\\in\\{d,b\\}$，设 $S_{fg}=\\sum_{v\\in V}(R_f(v)-\\mu)(R_g(v)-\\mu)$。证明 $S_{dd}>0$ 且 $S_{bb}>0$，从而皮尔逊相关系数的分母 $\\sqrt{S_{dd}S_{bb}}$ 为正，并证明\n$$\n\\rho(G)=\\frac{S_{db}}{\\sqrt{S_{dd}S_{bb}}}>0.\n$$\n结合原文定理 1.1 对同一类图给出的 $\\tau_b(G)>0$，可知在所有满足条件的阶数上，两种相关系数均为正。",
+          "title": "树与非正则单圈图中度和中介中心性的斯皮尔曼秩相关为正",
+          "value": "按原文的最短路径计分和并列平均秩定义，形式化所有适用阶数上的肯定答案，并明确证明皮尔逊分母为正。由原文的肯德尔正性定理可知两者同号。"
+        }
+      }
+    }
+  }
 }

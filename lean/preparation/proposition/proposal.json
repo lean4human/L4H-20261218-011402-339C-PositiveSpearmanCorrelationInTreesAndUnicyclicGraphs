@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite, simple, connected, unweighted graph with $n=|V|$. Assume that $G$ is a tree with $n\\ge 3$, or that $n\\ge 4$, $|E|=n$, and two vertices have different degrees. The latter conditions describe the nonregular unicyclic graphs in the question.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ {V : Type u} [Fintype V] (G : SimpleGraph V), G.Connected →\n    letI : DecidableRel G.Adj := Classical.decRel G.Adj\n    ((G.IsTree ∧ 3 ≤ Fintype.card V) ∨\n      (4 ≤ Fintype.card V ∧ Nat.card G.edgeSet = Fintype.card V ∧\n        ∃ u v, G.degree u ≠ G.degree v)) →\n    let d := fun v => G.degree v\n    let b := mostafaProblemOneBetweenness G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d(v)$ for vertex degree, $\\sigma_{st}$ for the number of shortest $s$–$t$ paths, and $\\sigma_{st}(v)$ for the number of those paths passing through $v$. Define the unnormalized geodesic betweenness by",
+      "id": "shortest-path-fraction",
+      "lean_fragment": "noncomputable def mostafaProblemOneGeodesics {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (s t : V) : Finset (G.Walk s t) :=\n  G.finsetWalkLength (G.dist s t) s t\n\ntheorem mostafaProblemOneMemGeodesics {V : Type*} [Fintype V] [DecidableEq V]\n    {G : SimpleGraph V} [DecidableRel G.Adj] {s t : V} {p : G.Walk s t} :\n    p ∈ mostafaProblemOneGeodesics G s t ↔ p.length = G.dist s t :=\n  mem_finsetWalkLength_iff\n\nnoncomputable def mostafaProblemOneThroughCount {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v s t : V) : ℕ :=\n  ((mostafaProblemOneGeodesics G s t).filter (fun p => v ∈ p.support)).card\n\nnoncomputable def mostafaProblemOnePathFraction {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v s t : V) : ℚ :=\n  (mostafaProblemOneThroughCount G v s t : ℚ) / (mostafaProblemOneGeodesics G s t).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d(v)$ for vertex degree, $\\sigma_{st}$ for the number of shortest $s$–$t$ paths, and $\\sigma_{st}(v)$ for the number of those paths passing through $v$. Define the unnormalized geodesic betweenness by\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}} .\n$$\nEach unordered endpoint pair occurs once, and connectedness gives $\\sigma_{st}>0$.",
+      "id": "unordered-betweenness",
+      "lean_fragment": "/-- The source fraction summed once per unordered pair of distinct endpoints away from v. -/\nnoncomputable def mostafaProblemOneBetweenness {V : Type*} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℚ := by\n  classical\n  exact ∑ e ∈ ((univ : Finset V).erase v).sym2 with ¬ e.IsDiag,\n    Sym2.lift ⟨mostafaProblemOnePathFraction G v, mostafaProblemOnePathFractionSwap (G := G) v⟩ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For either score $f=d$ or $f=b$, let\n$$\nR_f(v)=|\\{w\\in V:f(w)<f(v)\\}|+\\frac{|\\{w\\in V:f(w)=f(v)\\}|+1}{2}.\n$$\nThus each tied block receives the average of its one-based ascending ranks. The two midrank vectors have mean $\\mu=(n+1)/2$. Set $S_{fg}=\\sum_{v\\in V}(R_f(v)-\\mu)(R_g(v)-\\mu)$ for $f,g\\in\\{d,b\\}$. Show that $S_{dd}>0$ and $S_{bb}>0$, so the Pearson denominator $\\sqrt{S_{dd}S_{bb}}$ is positive, and that",
+      "id": "average-tied-ranks",
+      "lean_fragment": "/-- The ascending average rank of the entire tie block, with ranks starting at one. -/\ndef mostafaProblemOneMidrank {V A : Type*} [Fintype V] [LinearOrder A]\n    (score : V → A) (v : V) : ℚ :=\n  ((univ.filter fun w => score w < score v).card : ℚ) +\n    (((univ.filter fun w => score w = score v).card : ℚ) + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus each tied block receives the average of its one-based ascending ranks. The two midrank vectors have mean $\\mu=(n+1)/2$. Set $S_{fg}=\\sum_{v\\in V}(R_f(v)-\\mu)(R_g(v)-\\mu)$ for $f,g\\in\\{d,b\\}$. Show that $S_{dd}>0$ and $S_{bb}>0$, so the Pearson denominator $\\sqrt{S_{dd}S_{bb}}$ is positive, and that",
+      "id": "centering-and-pearson-products",
+      "lean_fragment": "/-- The common mean of the midranks of any finite score. -/\ndef mostafaProblemOneRankCenter (V : Type*) [Fintype V] : ℚ :=\n  ((Fintype.card V : ℚ) + 1) / 2\n\n/-- The centered Pearson numerator for the two midrank vectors, over exact rationals. -/\ndef mostafaProblemOneRankDot {V A B : Type*} [Fintype V] [LinearOrder A] [LinearOrder B]\n    (f : V → A) (g : V → B) : ℚ :=\n  ∑ v, (mostafaProblemOneMidrank f v - mostafaProblemOneRankCenter V) *\n    (mostafaProblemOneMidrank g v - mostafaProblemOneRankCenter V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus each tied block receives the average of its one-based ascending ranks. The two midrank vectors have mean $\\mu=(n+1)/2$. Set $S_{fg}=\\sum_{v\\in V}(R_f(v)-\\mu)(R_g(v)-\\mu)$ for $f,g\\in\\{d,b\\}$. Show that $S_{dd}>0$ and $S_{bb}>0$, so the Pearson denominator $\\sqrt{S_{dd}S_{bb}}$ is positive, and that\n$$\n\\rho(G)=\\frac{S_{db}}{\\sqrt{S_{dd}S_{bb}}}>0.",
+      "id": "positive-pearson-denominator",
+      "lean_fragment": "    0 < mostafaProblemOneRankDot d d ∧ 0 < mostafaProblemOneRankDot b b ∧\n      0 < mostafaProblemOneSpearmanDenominator d b ∧ 0 < mostafaProblemOneSpearman d b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus each tied block receives the average of its one-based ascending ranks. The two midrank vectors have mean $\\mu=(n+1)/2$. Set $S_{fg}=\\sum_{v\\in V}(R_f(v)-\\mu)(R_g(v)-\\mu)$ for $f,g\\in\\{d,b\\}$. Show that $S_{dd}>0$ and $S_{bb}>0$, so the Pearson denominator $\\sqrt{S_{dd}S_{bb}}$ is positive, and that\n$$\n\\rho(G)=\\frac{S_{db}}{\\sqrt{S_{dd}S_{bb}}}>0.\n$$",
+      "id": "affirmative-spearman-positivity",
+      "lean_fragment": "    let d := fun v => G.degree v\n    let b := mostafaProblemOneBetweenness G\n    0 < mostafaProblemOneRankDot d d ∧ 0 < mostafaProblemOneRankDot b b ∧\n      0 < mostafaProblemOneSpearmanDenominator d b ∧ 0 < mostafaProblemOneSpearman d b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Together with Theorem 1.1 of the source, which gives $\\tau_b(G)>0$ on these same graphs, this rules out a sign split at every eligible order.",
+      "id": "sign-agreement-with-kendall",
+      "lean_fragment": "      0 < mostafaProblemOneSpearmanDenominator d b ∧ 0 < mostafaProblemOneSpearman d b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-681169ad85d693e9613871e37f32e87562008643",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative answer with exact shortest-path betweenness, averaged ranks for ties, and positivity of the two centered sums of squares and the real Pearson denominator. Mostafa's Theorem 1.1 supplies Kendall positivity for the resulting sign agreement.",
+      "credit": "Mostafa Mohamed Samy Mostafa posed the question in arXiv:2612.25511v1, §6, page 12. The prior affirmative proof is Trureturing's MostafaSpearman.spearman_pos at commit 060fac089551160835dd585d40de3b7a4de1c0c2. The pinned MostafaFiniteRank.spearman_pos theorem also proves denominator positivity.",
+      "motivation": "Mostafa found positive Kendall τb on trees and nonregular unicyclic graphs. Finite censuses also gave positive Spearman rho through orders 14 and 10 respectively. Open Problem 1 asks whether rho stays positive at every eligible order.",
+      "statement": "Let $G=(V,E)$ be a finite, simple, connected, unweighted graph with $n=|V|$. Assume that $G$ is a tree with $n\\ge 3$, or that $n\\ge 4$, $|E|=n$, and two vertices have different degrees. The latter conditions describe the nonregular unicyclic graphs in the question.\n\nWrite $d(v)$ for vertex degree, $\\sigma_{st}$ for the number of shortest $s$–$t$ paths, and $\\sigma_{st}(v)$ for the number of those paths passing through $v$. Define the unnormalized geodesic betweenness by\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}} .\n$$\nEach unordered endpoint pair occurs once, and connectedness gives $\\sigma_{st}>0$.\n\nFor either score $f=d$ or $f=b$, let\n$$\nR_f(v)=|\\{w\\in V:f(w)<f(v)\\}|+\\frac{|\\{w\\in V:f(w)=f(v)\\}|+1}{2}.\n$$\nThus each tied block receives the average of its one-based ascending ranks. The two midrank vectors have mean $\\mu=(n+1)/2$. Set $S_{fg}=\\sum_{v\\in V}(R_f(v)-\\mu)(R_g(v)-\\mu)$ for $f,g\\in\\{d,b\\}$. Show that $S_{dd}>0$ and $S_{bb}>0$, so the Pearson denominator $\\sqrt{S_{dd}S_{bb}}$ is positive, and that\n$$\n\\rho(G)=\\frac{S_{db}}{\\sqrt{S_{dd}S_{bb}}}>0.\n$$\nTogether with Theorem 1.1 of the source, which gives $\\tau_b(G)>0$ on these same graphs, this rules out a sign split at every eligible order.",
+      "title": "Positive Spearman degree–betweenness correlation in trees and nonregular unicyclic graphs"
+    },
+    "zh": {
+      "contribution": "目标使用最短路径比例计算未归一化的中介中心性，对并列顶点取平均秩，并要求两个中心化秩平方和、实数皮尔逊分母和斯皮尔曼 ρ 均严格为正。结合原文定理 1.1 的肯德尔正性，可得两种相关系数同为正。",
+      "credit": "问题由 Mostafa Mohamed Samy Mostafa 在 arXiv:2612.25511v1 第 6 节第 12 页提出。Trureturing 在提交 060fac089551160835dd585d40de3b7a4de1c0c2 的 MostafaSpearman.spearman_pos 中给出肯定解答。同一提交的 MostafaFiniteRank.spearman_pos 也证明了皮尔逊分母为正。",
+      "motivation": "Mostafa 证明了树与非正则单圈图的肯德尔 τb 为正。原文对树枚举到 14 阶，对非正则单圈图枚举到 10 阶，两类图的斯皮尔曼 ρ 在枚举范围内也都为正。开放问题 1 询问所有适用阶数上是否都成立。",
+      "statement": "设 $G=(V,E)$ 是有限、简单、连通的无权图，$n=|V|$。假设 $G$ 是一棵满足 $n\\ge 3$ 的树，或者满足 $n\\ge 4$、$|E|=n$ 且存在两个度数不同的顶点。后一组条件描述了题目中的非正则单圈图。\n\n记 $d(v)$ 为顶点的度，$\\sigma_{st}$ 为 $s$ 到 $t$ 的最短路径数，$\\sigma_{st}(v)$ 为其中经过 $v$ 的路径数。定义未归一化的最短路径中介中心性\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}} .\n$$\n每个无序端点对只计一次。图的连通性保证 $\\sigma_{st}>0$。\n\n对 $f=d$ 或 $f=b$，令\n$$\nR_f(v)=|\\{w\\in V:f(w)<f(v)\\}|+\\frac{|\\{w\\in V:f(w)=f(v)\\}|+1}{2}.\n$$\n排名从一开始按升序排列，同分顶点取其整个并列组所占名次的平均值。两个秩向量的均值均为 $\\mu=(n+1)/2$。对 $f,g\\in\\{d,b\\}$，设 $S_{fg}=\\sum_{v\\in V}(R_f(v)-\\mu)(R_g(v)-\\mu)$。证明 $S_{dd}>0$ 且 $S_{bb}>0$，从而皮尔逊相关系数的分母 $\\sqrt{S_{dd}S_{bb}}$ 为正，并证明\n$$\n\\rho(G)=\\frac{S_{db}}{\\sqrt{S_{dd}S_{bb}}}>0.\n$$\n结合原文定理 1.1 对同一类图给出的 $\\tau_b(G)>0$，可知在所有满足条件的阶数上，两种相关系数均为正。",
+      "title": "树与非正则单圈图中度和中介中心性的斯皮尔曼秩相关为正"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-011402-339C-PositiveSpearmanCorrelationInTreesAndUnicyclicGraphs",
+  "review_scope": {
+    "boundary_cases": "The minimum cases are P₃ and the triangle with an added leaf. A connected simple graph with n edges has one cycle. Pure cycles have constant degree and fail nonregularity. Coincident endpoint pairs are excluded, and tied ranks are averaged.",
+    "correspondence": {
+      "conclusion": "Each of the two centered sums of squares, the real square-root denominator and Spearman rho is strictly positive. Mostafa's Theorem 1.1 gives the separate Kendall inequality used in the manuscript's sign-agreement consequence.",
+      "correspondence": "The English manuscript, the canonical English admin fields and the Simplified Chinese reading agree on both graph classes, the unordered geodesic sum, average ranks, and the positive denominator and rho. The Lean disjunction, finite sums, and final conjunction implement those clauses.",
+      "definitions": "Graph distance counts edges, shortest walks are simple paths, and connectedness provides at least one geodesic per eligible endpoint pair. Betweenness uses an exact fraction once per unordered pair. The Pearson ratio uses ascending midranks and their common mean.",
+      "hypotheses": "The Lean proposition quantifies over all finite vertex types and connected simple unweighted graphs. It uses a tree of order ≥3 or a graph of order ≥4 with n edges and two unequal degrees. A spanning tree shows that the second branch is precisely nonregular unicyclicity.",
+      "reviewer": "site-review-3uUrfdWUaahWTVH8VAfA7GQWpkFrnSuylsVQd2Xr4-4",
+      "scope": "This is the affirmative direction of Mostafa's §6 question on both classes at all eligible orders. The strict Pearson denominator is implicit in ordinary Spearman definedness and follows from the two prior positive self-dots. The surrounding README template describes general submission procedures.",
+      "source_statement": "Open Problem 1 on page 12 asks whether ρ(G)>0 throughout the union of the eligible tree and nonregular unicyclic classes. Page 2 gives their notation and Theorem 1.1. Section 2.1 and Definition 2.1 on page 4 fix betweenness and rank correlation."
+    },
+    "dependencies": "The proposition imports Mathlib for graph distance, walks, finite unordered pairs, rationals and real square roots. Mathematical credit is to the pinned Trureturing graph-to-finite-rank argument. The paper's Kendall theorem supplies the prose consequence about signs.",
+    "domains": "Vertices have a Fintype, edges have symmetric loop-free adjacency, degrees are natural numbers, and betweenness and midranks use exact rationals. The correlation and its square-root denominator take real values.",
+    "nonvacuity": "Pₙ supplies an eligible tree for every n≥3, and attaching a path of n−3 new vertices to one vertex of a triangle supplies an eligible unicyclic graph for every n≥4. At minimum order their rhos are respectively 1 and √(2/3).",
+    "preparer": "site-publication-681169ad85d693e9613871e37f32e87562008643",
+    "reviewer": "site-review-3uUrfdWUaahWTVH8VAfA7GQWpkFrnSuylsVQd2Xr4-4",
+    "source_sha256": "528f456f547958970a06ff6bd23f28a774d9b33f269285f71e4d8a5e1dc83dad",
+    "target_digest": "8cdea1fe69565ad84369884345dd8c804723c9829b3fab2c0bff2b31eb3fec8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mostafa Mohamed Samy Mostafa"
+    ],
+    "locator": "arXiv:2612.25511v1, Section 6, Open Problem 1, page 12",
+    "path": "README.md",
+    "prior_credit": "The Trureturing formalization resolves the question affirmatively in MostafaSpearman.spearman_pos at commit 060fac089551160835dd585d40de3b7a4de1c0c2. It proves positivity of both centered midrank sums of squares and of Spearman's rho on the full source domain. The two positive sums give the positive denominator explicitly stated in this target.",
+    "revision": "681169ad85d693e9613871e37f32e87562008643",
+    "sha256": "528f456f547958970a06ff6bd23f28a774d9b33f269285f71e4d8a5e1dc83dad"
+  },
+  "source_digest": "528f456f547958970a06ff6bd23f28a774d9b33f269285f71e4d8a5e1dc83dad",
+  "sources": {
+    "README.md": {
+      "sha256": "528f456f547958970a06ff6bd23f28a774d9b33f269285f71e4d8a5e1dc83dad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Definitions adapted from UnicyclicScoreClasses.lean, MostafaSpearmanGraph.lean,\n   and MostafaFiniteRank.lean at Trureturing 060fac089551160835dd585d40de3b7a4de1c0c2.\n   The target follows MostafaSpearman.spearman_pos and states the positivity\n   of the Pearson denominator implied by the two positive sums of squares. -/\n\nopen SimpleGraph Finset\nopen scoped BigOperators Sym2\n\nnoncomputable def mostafaProblemOneGeodesics {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (s t : V) : Finset (G.Walk s t) :=\n  G.finsetWalkLength (G.dist s t) s t\n\ntheorem mostafaProblemOneMemGeodesics {V : Type*} [Fintype V] [DecidableEq V]\n    {G : SimpleGraph V} [DecidableRel G.Adj] {s t : V} {p : G.Walk s t} :\n    p ∈ mostafaProblemOneGeodesics G s t ↔ p.length = G.dist s t :=\n  mem_finsetWalkLength_iff\n\nnoncomputable def mostafaProblemOneThroughCount {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v s t : V) : ℕ :=\n  ((mostafaProblemOneGeodesics G s t).filter (fun p => v ∈ p.support)).card\n\nnoncomputable def mostafaProblemOnePathFraction {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v s t : V) : ℚ :=\n  (mostafaProblemOneThroughCount G v s t : ℚ) / (mostafaProblemOneGeodesics G s t).card\n\n/-- Reverse walks to exchange the endpoints, preserving distance and the through count. -/\ntheorem mostafaProblemOnePathFractionSwap {V : Type*} [Fintype V] [DecidableEq V]\n    {G : SimpleGraph V} [DecidableRel G.Adj] (v s t : V) :\n    mostafaProblemOnePathFraction G v s t = mostafaProblemOnePathFraction G v t s := by\n  have lengths (p : G.Walk s t) :\n      p.reverse ∈ mostafaProblemOneGeodesics G t s ↔ p ∈ mostafaProblemOneGeodesics G s t := by\n    simp only [mostafaProblemOneMemGeodesics, Walk.length_reverse,\n      dist_comm (G := G) (u := t) (v := s)]\n  have lengths' (p : G.Walk t s) :\n      p.reverse ∈ mostafaProblemOneGeodesics G s t ↔ p ∈ mostafaProblemOneGeodesics G t s := by\n    simpa only [Walk.reverse_reverse] using (lengths p.reverse).symm\n  have den : (mostafaProblemOneGeodesics G s t).card = (mostafaProblemOneGeodesics G t s).card :=\n    Finset.card_bij' (fun p _ => p.reverse) (fun p _ => p.reverse)\n      (fun p hp => (lengths p).mpr hp) (fun p hp => (lengths' p).mpr hp)\n      (fun p _ => p.reverse_reverse) (fun p _ => p.reverse_reverse)\n  have num : mostafaProblemOneThroughCount G v s t = mostafaProblemOneThroughCount G v t s := by\n    unfold mostafaProblemOneThroughCount\n    refine Finset.card_bij' (fun p _ => p.reverse) (fun p _ => p.reverse) ?_ ?_\n      (fun p _ => p.reverse_reverse) (fun p _ => p.reverse_reverse)\n    · intro p hp\n      simpa only [Finset.mem_filter, lengths, Walk.support_reverse, List.mem_reverse] using hp\n    · intro p hp\n      simpa only [Finset.mem_filter, lengths', Walk.support_reverse, List.mem_reverse] using hp\n  simp only [mostafaProblemOnePathFraction, num, den]\n\n/-- The source fraction summed once per unordered pair of distinct endpoints away from v. -/\nnoncomputable def mostafaProblemOneBetweenness {V : Type*} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℚ := by\n  classical\n  exact ∑ e ∈ ((univ : Finset V).erase v).sym2 with ¬ e.IsDiag,\n    Sym2.lift ⟨mostafaProblemOnePathFraction G v, mostafaProblemOnePathFractionSwap (G := G) v⟩ e\n\n/-- The ascending average rank of the entire tie block, with ranks starting at one. -/\ndef mostafaProblemOneMidrank {V A : Type*} [Fintype V] [LinearOrder A]\n    (score : V → A) (v : V) : ℚ :=\n  ((univ.filter fun w => score w < score v).card : ℚ) +\n    (((univ.filter fun w => score w = score v).card : ℚ) + 1) / 2\n\n/-- The common mean of the midranks of any finite score. -/\ndef mostafaProblemOneRankCenter (V : Type*) [Fintype V] : ℚ :=\n  ((Fintype.card V : ℚ) + 1) / 2\n\n/-- The centered Pearson numerator for the two midrank vectors, over exact rationals. -/\ndef mostafaProblemOneRankDot {V A B : Type*} [Fintype V] [LinearOrder A] [LinearOrder B]\n    (f : V → A) (g : V → B) : ℚ :=\n  ∑ v, (mostafaProblemOneMidrank f v - mostafaProblemOneRankCenter V) *\n    (mostafaProblemOneMidrank g v - mostafaProblemOneRankCenter V)\n\n/-- The real Pearson denominator for the midrank vectors. -/\nnoncomputable def mostafaProblemOneSpearmanDenominator {V A B : Type*} [Fintype V]\n    [LinearOrder A] [LinearOrder B] (f : V → A) (g : V → B) : ℝ :=\n  Real.sqrt ((mostafaProblemOneRankDot f f : ℝ) * (mostafaProblemOneRankDot g g : ℝ))\n\n/-- Spearman's rho as the Pearson correlation of ascending average ranks. -/\nnoncomputable def mostafaProblemOneSpearman {V A B : Type*} [Fintype V]\n    [LinearOrder A] [LinearOrder B] (f : V → A) (g : V → B) : ℝ :=\n  (mostafaProblemOneRankDot f g : ℝ) / mostafaProblemOneSpearmanDenominator f g\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type u} [Fintype V] (G : SimpleGraph V), G.Connected →\n    letI : DecidableRel G.Adj := Classical.decRel G.Adj\n    ((G.IsTree ∧ 3 ≤ Fintype.card V) ∨\n      (4 ≤ Fintype.card V ∧ Nat.card G.edgeSet = Fintype.card V ∧\n        ∃ u v, G.degree u ≠ G.degree v)) →\n    let d := fun v => G.degree v\n    let b := mostafaProblemOneBetweenness G\n    0 < mostafaProblemOneRankDot d d ∧ 0 < mostafaProblemOneRankDot b b ∧\n      0 < mostafaProblemOneSpearmanDenominator d b ∧ 0 < mostafaProblemOneSpearman d b\n",
+    "state": "preparing",
+    "target_digest": "8cdea1fe69565ad84369884345dd8c804723c9829b3fab2c0bff2b31eb3fec8f"
+  },
+  "target_id": "proposition"
+}

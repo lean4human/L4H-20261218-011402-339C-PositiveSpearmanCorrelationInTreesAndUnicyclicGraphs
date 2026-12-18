@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "P₂ has two equal degrees and constant betweenness. The triangle C₃ and every pure cycle have constant degree. The ≥4 bound and unequal-degree test select the source's unicyclic domain.",
+      "clause": "graph-domain",
+      "conclusion": "The disjunction covers precisely the paper's trees of order at least three and nonregular unicyclic graphs of order at least four. Both branches share the same Spearman conclusion.",
+      "definitions": "SimpleGraph has symmetric, loop-free adjacency and no weights or parallel edges. Fintype.card V is n, Nat.card G.edgeSet is m, and G.degree counts adjacent vertices.",
+      "dependencies": "The class equivalence uses the spanning-tree edge count and uniqueness of the path between the extra edge's endpoints. Classical decidability supplies an adjacency instance for the finite sums.",
+      "hypotheses": "Connectedness gives a spanning tree with n−1 edges. In the second branch m=n leaves exactly one extra edge, which creates exactly one cycle by the unique path in that tree. Two unequal degrees are equivalent to nonregularity.",
+      "nonvacuity": "Every path Pₙ with n≥3 is eligible. A triangle with a path of n−3 new vertices attached to one vertex gives an eligible graph for each n≥4.",
+      "quantifiers": "For each finite vertex type and each graph on it, the proposition asserts the conclusion whenever connectedness and one of the two class conditions hold. The two order bounds are lower bounds.",
+      "scope_and_credit": "Section 6 names Tₙ and Uₙⁿʳ, and page 2 supplies their notation and eligible orders. MostafaSpearman.spearman_pos uses the same two disjuncts and connectedness premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a connected tree the denominator is one. In a square a–b–c–d–a with a leaf at a, the b–d pair has two shortest paths and exactly one goes through a, so its contribution at a is 1/2.",
+      "clause": "shortest-path-fraction",
+      "conclusion": "The two finset cardinalities give σₛₜ(v) and σₛₜ. Their rational quotient is the exact fraction of geodesics through v, including cases with multiple shortest paths.",
+      "definitions": "G.dist is the minimum edge length for reachable endpoints. finsetWalkLength enumerates walks at that length. Removing a closed subwalk would shorten a repeated-vertex walk, so these walks are paths. Support membership counts exactly the paths through v.",
+      "dependencies": "Membership is fixed by mem_finsetWalkLength_iff. The equal-length walk supplied by connectedness is a member, and excluding repeated vertices identifies the enumerated objects with source geodesics.",
+      "hypotheses": "G.Connected ensures a walk attaining G.dist for each s and t, which gives a positive path count. Each edge contributes one unit of length under the unweighted adjacency model.",
+      "nonvacuity": "In P₃ the path joining the two leaves goes through the center, giving its fraction one. Using the center and the other leaf as endpoints gives fraction zero at a scored leaf.",
+      "quantifiers": "For each scored vertex v and each distinct endpoint pair away from v, all minimal-length s–t walks are counted in the denominator, with the walks visiting v counted in the numerator.",
+      "scope_and_credit": "Section 2.1 defines both path counts. The pinned MostafaGeometry definitions in UnicyclicScoreClasses.lean use the same distance-length finset, support filter, and rational quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index set excludes every pair containing v and every diagonal pair. At a leaf, a shortest path between different endpoints avoids that leaf, so the entire score is zero.",
+      "clause": "unordered-betweenness",
+      "conclusion": "The sum counts each eligible endpoint pair once and uses its unnormalized rational contribution. Its summand denominator is positive by connectedness.",
+      "definitions": "erase v removes the scored vertex, sym2 identifies swapped endpoint pairs, and the non-diagonal filter removes pairs with equal endpoints. Sym2.lift uses the fraction's endpoint symmetry.",
+      "dependencies": "Target.lean lines 29–51 prove endpoint-swap invariance before applying the quotient lift. The finite sum then uses the shortest-path counts and the endpoint exclusions.",
+      "hypotheses": "Reversing a walk preserves its length and the membership of v in its support. Distance is symmetric, so reversal gives bijections on both the full geodesic sets and the through-v subsets.",
+      "nonvacuity": "The center of P₃ has one eligible unordered pair and score one. An ordered-pair sum on that example would produce two, which distinguishes the source normalization.",
+      "quantifiers": "For each v the sum ranges over all two-element subsets of V minus v. The choice of the orientation of the endpoints inside the lifted summand has no effect.",
+      "scope_and_credit": "Section 2.1 specifies unordered pairs and the unnormalized score. The pinned MostafaSpearmanGraph.betweenness uses the same erased vertex set, diagonal filter, and quotient lift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton block has rank L+1. A block of size two gets a half-integer midrank. A constant score gives every vertex (n+1)/2.",
+      "clause": "average-tied-ranks",
+      "conclusion": "Every vertex in a tie block receives the same rational midrank. The target implements the ascending one-based formula in both readings and the paper's Pearson-of-midranks convention.",
+      "definitions": "If L scores are smaller and E scores are equal to the chosen score, its occupied one-based ranks run from L+1 to L+E. Their arithmetic mean is L+(E+1)/2.",
+      "dependencies": "The formula requires only comparisons of scores and finite cardinalities. Connectedness and the class assumptions enter when these scores and their eventual positivity are supplied.",
+      "hypotheses": "Both score types are linearly ordered. The equal-score class always contains the scored vertex, which gives E≥1 and handles ties without choosing an order within a block.",
+      "nonvacuity": "In P₃ both leaves tie for the two lowest positions and receive 3/2 on both scores. Its center receives rank 3 on both scores.",
+      "quantifiers": "For each vertex and each of the two scores, the two rank counts range over all vertices. Degree values are natural numbers and betweenness values are exact rationals.",
+      "scope_and_credit": "Mostafa's Definition 2.1 specifies midranks, and the manuscript expands that convention into the ascending formula. The pinned MostafaFiniteRank.midrank has the same two cardinalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All equal ranks give Sff=0. Distinct scores produce distinct midranks for different blocks, so at least one centered rank is nonzero and the sum of squares is positive.",
+      "clause": "centering-and-pearson-products",
+      "conclusion": "Subtracting the common center in both coordinates gives the manuscript's Sfg. Self-products are centered sums of squares and the mixed product is the Pearson numerator.",
+      "definitions": "In each tie block, replacing the occupied integer ranks by their mean preserves the sum. Across all blocks the sum is n(n+1)/2, so the mean for n>0 is (n+1)/2.",
+      "dependencies": "The common center follows from the midrank definition. Using sums throughout gives the same Pearson quotient because the common normalization cancels.",
+      "hypotheses": "The eligible orders guarantee n>0. The same averaging argument applies independently to each score, including when their tie partitions differ.",
+      "nonvacuity": "The two rank vectors on P₃ each have deviations (−1/2,1,−1/2) in path order. All three centered products therefore sum to 3/2.",
+      "quantifiers": "The centered products are summed over all n vertices for any pair f,g chosen from degree and betweenness, including each score paired with itself.",
+      "scope_and_credit": "The source's Pearson definition supplies the centering and products. The pinned MostafaFiniteRank.rankCenter and rankDot use the same rational expressions as the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eligible graph at either minimum order has positive variance in both scores. A constant degree or betweenness vector would have zero variance, so denominator positivity explicitly supplies ordinary Pearson definedness.",
+      "clause": "positive-pearson-denominator",
+      "conclusion": "Both scores thus have nonconstant midranks and positive centered sums of squares. Rational-to-real casting preserves positivity, their product is positive, and its real square root is positive.",
+      "definitions": "The self-dot products are Sdd and Sbb. The denominator at Target.lean lines 77–79 is the real square root of their product, after casting each rational sum to ℝ.",
+      "dependencies": "This clause uses the centered self-dots and positivity of multiplication and square root. It also follows directly from the first two conjuncts in the pinned MostafaSpearman.spearman_pos theorem.",
+      "hypotheses": "Any eligible tree has degree-one leaves and an internal vertex. In the unicyclic case the average degree is two and degrees are positive, so nonregularity forces a leaf. Both eligible classes are noncomplete and have nonadjacent endpoints, whose geodesic supplies a positive internal score while a leaf has score zero.",
+      "nonvacuity": "For the triangle with an added leaf, the degree ranks in attachment, other two cycle vertices, leaf order are (4,5/2,5/2,1). The betweenness ranks are (4,2,2,2), giving Sdd=9/2 and Sbb=3.",
+      "quantifiers": "Both self-dot products and the Pearson denominator must be positive on every graph satisfying either branch of the target.",
+      "scope_and_credit": "Making Pearson definedness explicit preserves the eligible graph domain. The pinned finite-rank theorem returns a positive denominator, and the graph theorem retains the two positive self-dots and positive rho.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict positivity excludes zero as well as negative rho. The bound applies beyond the finite census and includes the smallest eligible tree and nonregular unicyclic graph.",
+      "clause": "affirmative-spearman-positivity",
+      "conclusion": "The final conjunct gives strict ρ(G)>0, the affirmative answer to the unconditional question. Since the denominator is positive, this is equivalent to strict positivity of the mixed centered product.",
+      "definitions": "The ratio in Target.lean lines 81–84 divides the real cast of the mixed centered midrank product by the positive real Pearson denominator. This is Spearman's rho even in the presence of ties.",
+      "dependencies": "The assertion uses the graph betweenness and rank definitions. The pinned graph theorem derives rank hypotheses and calls MostafaFiniteRank.spearman_pos to obtain strict positivity.",
+      "hypotheses": "The result uses connectedness and the class disjunction. The graph score conditions used in the prior proof, including zero betweenness at leaves and positive betweenness at hubs, are derived from those premises.",
+      "nonvacuity": "For P₃ the rank vectors coincide and are nonconstant, so rho is one. For the triangle with an added leaf, Sdb=3 and rho is √(2/3), illustrating positive rho with different tie blocks.",
+      "quantifiers": "The strict rho inequality is universal over the two eligible classes and all their orders. The paper's census orders of 14 for trees and 10 for unicyclic graphs serve as motivation.",
+      "scope_and_credit": "Mostafa Mohamed Samy Mostafa posed the question. Trureturing's MostafaSpearman.spearman_pos proves the positive direction at the cited commit for precisely this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The agreement covers the minimum eligible orders and every higher eligible order. A cycle has constant degree, so it lies outside the domain of this positive comparison.",
+      "clause": "sign-agreement-with-kendall",
+      "conclusion": "The two strict inequalities give sign agreement at every eligible order. The formal proposition supplies the Spearman leg, and the manuscript cites the paper's Kendall theorem for the other leg.",
+      "definitions": "Kendall τb has numerator C−D with tie-adjusted pair counts. Spearman rho uses the real Pearson quotient of midrank vectors. Both denominators are positive in the stated comparison.",
+      "dependencies": "The no-split consequence combines the reviewed strict Spearman result with paper Theorem 1.1. Its Kendall premise comes from the paper and the Spearman proof uses graph score conditions and a rank inequality.",
+      "hypotheses": "Theorem 1.1 gives τb>0 for both eligible graph classes. The Lean fragment supplies ρ>0 on the same domain. Each inequality supplies one half of the manuscript's sign comparison.",
+      "nonvacuity": "The distinction matters even without ties. For the rank vectors (1,2,3,4,5,6) and (2,3,5,6,4,1), C−D=1 while the centered dot product is −1/2.",
+      "quantifiers": "The sign comparison applies to the same graphs in both results, with the same two minimum orders and the nonregularity restriction in the unicyclic class.",
+      "scope_and_credit": "Page 2 credits Kendall positivity to Mostafa's Theorem 1.1. Section 6 poses the Spearman question, and the cited Trureturing theorem proves its affirmative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e47d12c5b8c11723681d8f687197f8949501973d72f8611786b6116175b05e4e",
+  "repository": "lean4human/L4H-20261218-011402-339C-PositiveSpearmanCorrelationInTreesAndUnicyclicGraphs",
+  "reviewer_operation": "site-review-3uUrfdWUaahWTVH8VAfA7GQWpkFrnSuylsVQd2Xr4-4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 12 question is read with p. 2 notation and Theorem 1.1 and p. 4 definitions. The frozen manuscript and both admin readings specify the same graph classes, degree, shortest-path counts, unordered endpoint sum, ties, centering, positive Pearson denominator and strictly positive Spearman quotient. The eight clauses cover these inputs and conclusions, including how the manuscript combines the positive Spearman answer with the paper's distinct Kendall result. The finite census motivates the question and supplies no upper order bound in the target. The pinned Trureturing theorem supplies the affirmative prior proof of both positive self-dots and positive rho, and their product and square root give the explicit denominator.",
+  "source_digest": "528f456f547958970a06ff6bd23f28a774d9b33f269285f71e4d8a5e1dc83dad",
+  "target_id": "proposition"
+}

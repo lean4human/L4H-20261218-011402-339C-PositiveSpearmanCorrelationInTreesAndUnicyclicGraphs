@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8cdea1fe69565ad84369884345dd8c804723c9829b3fab2c0bff2b31eb3fec8f",
-      "source": {
-        "revision": "681169ad85d693e9613871e37f32e87562008643",
-        "path": "README.md",
-        "sha256": "528f456f547958970a06ff6bd23f28a774d9b33f269285f71e4d8a5e1dc83dad",
-        "authors": [
-          "Mostafa Mohamed Samy Mostafa"
-        ],
-        "locator": "arXiv:2612.25511v1, Section 6, Open Problem 1, page 12",
-        "prior_credit": "The Trureturing formalization resolves the question affirmatively in MostafaSpearman.spearman_pos at commit 060fac089551160835dd585d40de3b7a4de1c0c2. It proves positivity of both centered midrank sums of squares and of Spearman's rho on the full source domain. The two positive sums give the positive denominator explicitly stated in this target."
-      },
       "reading": {
         "en": {
           "statement": "Let $G=(V,E)$ be a finite, simple, connected, unweighted graph with $n=|V|$. Assume that $G$ is a tree with $n\\ge 3$, or that $n\\ge 4$, $|E|=n$, and two vertices have different degrees. The latter conditions describe the nonregular unicyclic graphs in the question.\n\nWrite $d(v)$ for vertex degree, $\\sigma_{st}$ for the number of shortest $s$–$t$ paths, and $\\sigma_{st}(v)$ for the number of those paths passing through $v$. Define the unnormalized geodesic betweenness by\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}} .\n$$\nEach unordered endpoint pair occurs once, and connectedness gives $\\sigma_{st}>0$.\n\nFor either score $f=d$ or $f=b$, let\n$$\nR_f(v)=|\\{w\\in V:f(w)<f(v)\\}|+\\frac{|\\{w\\in V:f(w)=f(v)\\}|+1}{2}.\n$$\nThus each tied block receives the average of its one-based ascending ranks. The two midrank vectors have mean $\\mu=(n+1)/2$. Set $S_{fg}=\\sum_{v\\in V}(R_f(v)-\\mu)(R_g(v)-\\mu)$ for $f,g\\in\\{d,b\\}$. Show that $S_{dd}>0$ and $S_{bb}>0$, so the Pearson denominator $\\sqrt{S_{dd}S_{bb}}$ is positive, and that\n$$\n\\rho(G)=\\frac{S_{db}}{\\sqrt{S_{dd}S_{bb}}}>0.\n$$\nTogether with Theorem 1.1 of the source, which gives $\\tau_b(G)>0$ on these same graphs, this rules out a sign split at every eligible order.",
@@ -35,7 +23,43 @@
           "title": "树与非正则单圈图中度和中介中心性的斯皮尔曼秩相关为正",
           "value": "按原文的最短路径计分和并列平均秩定义，形式化所有适用阶数上的肯定答案，并明确证明皮尔逊分母为正。由原文的肯德尔正性定理可知两者同号。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The minimum cases are P₃ and the triangle with an added leaf. A connected simple graph with n edges has one cycle. Pure cycles have constant degree and fail nonregularity. Coincident endpoint pairs are excluded, and tied ranks are averaged.",
+        "correspondence": {
+          "conclusion": "Each of the two centered sums of squares, the real square-root denominator and Spearman rho is strictly positive. Mostafa's Theorem 1.1 gives the separate Kendall inequality used in the manuscript's sign-agreement consequence.",
+          "correspondence": "The English manuscript, the canonical English admin fields and the Simplified Chinese reading agree on both graph classes, the unordered geodesic sum, average ranks, and the positive denominator and rho. The Lean disjunction, finite sums, and final conjunction implement those clauses.",
+          "definitions": "Graph distance counts edges, shortest walks are simple paths, and connectedness provides at least one geodesic per eligible endpoint pair. Betweenness uses an exact fraction once per unordered pair. The Pearson ratio uses ascending midranks and their common mean.",
+          "hypotheses": "The Lean proposition quantifies over all finite vertex types and connected simple unweighted graphs. It uses a tree of order ≥3 or a graph of order ≥4 with n edges and two unequal degrees. A spanning tree shows that the second branch is precisely nonregular unicyclicity.",
+          "reviewer": "site-review-3uUrfdWUaahWTVH8VAfA7GQWpkFrnSuylsVQd2Xr4-4",
+          "scope": "This is the affirmative direction of Mostafa's §6 question on both classes at all eligible orders. The strict Pearson denominator is implicit in ordinary Spearman definedness and follows from the two prior positive self-dots. The surrounding README template describes general submission procedures.",
+          "source_statement": "Open Problem 1 on page 12 asks whether ρ(G)>0 throughout the union of the eligible tree and nonregular unicyclic classes. Page 2 gives their notation and Theorem 1.1. Section 2.1 and Definition 2.1 on page 4 fix betweenness and rank correlation."
+        },
+        "dependencies": "The proposition imports Mathlib for graph distance, walks, finite unordered pairs, rationals and real square roots. Mathematical credit is to the pinned Trureturing graph-to-finite-rank argument. The paper's Kendall theorem supplies the prose consequence about signs.",
+        "domains": "Vertices have a Fintype, edges have symmetric loop-free adjacency, degrees are natural numbers, and betweenness and midranks use exact rationals. The correlation and its square-root denominator take real values.",
+        "evidence": {
+          "audit_sha256": "e5a8289d21926dc8e6dcd07c99f43eac80c170c4b250f067385ccaf12a29a657",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e47d12c5b8c11723681d8f687197f8949501973d72f8611786b6116175b05e4e"
+        },
+        "nonvacuity": "Pₙ supplies an eligible tree for every n≥3, and attaching a path of n−3 new vertices to one vertex of a triangle supplies an eligible unicyclic graph for every n≥4. At minimum order their rhos are respectively 1 and √(2/3).",
+        "preparer": "site-publication-681169ad85d693e9613871e37f32e87562008643",
+        "reviewer": "site-review-3uUrfdWUaahWTVH8VAfA7GQWpkFrnSuylsVQd2Xr4-4",
+        "source_sha256": "528f456f547958970a06ff6bd23f28a774d9b33f269285f71e4d8a5e1dc83dad",
+        "target_digest": "8cdea1fe69565ad84369884345dd8c804723c9829b3fab2c0bff2b31eb3fec8f"
+      },
+      "source": {
+        "authors": [
+          "Mostafa Mohamed Samy Mostafa"
+        ],
+        "locator": "arXiv:2612.25511v1, Section 6, Open Problem 1, page 12",
+        "path": "README.md",
+        "prior_credit": "The Trureturing formalization resolves the question affirmatively in MostafaSpearman.spearman_pos at commit 060fac089551160835dd585d40de3b7a4de1c0c2. It proves positivity of both centered midrank sums of squares and of Spearman's rho on the full source domain. The two positive sums give the positive denominator explicitly stated in this target.",
+        "revision": "681169ad85d693e9613871e37f32e87562008643",
+        "sha256": "528f456f547958970a06ff6bd23f28a774d9b33f269285f71e4d8a5e1dc83dad"
+      },
+      "state": "ready",
+      "target_digest": "8cdea1fe69565ad84369884345dd8c804723c9829b3fab2c0bff2b31eb3fec8f"
     }
   }
 }
